@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMART B COLLECTION | Premium Fashion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary: #f0c040; /* Gold */
+      --dark: #121212;
+      --light-bg: #f8f9fa;
+      --white: #ffffff;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--light-bg);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* --- Header & Hero --- */
+    header {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                  url('https://images.unsplash.com/photo-1441996832327-4c4c49a932b1?auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+      padding: 120px 20px;
+      text-align: center;
+      clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+    }
+
+    header h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: 4px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: var(--primary);
+      font-weight: 300;
+    }
+
+    /* --- Navigation --- */
+    nav {
+      background: var(--white);
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background-color: var(--primary);
+      transition: var(--transition);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* --- Sections --- */
+    section {
+      padding: 100px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 10px;
+    }
+
+    .section-title h2::after {
+      content: '';
+      width: 50px;
+      height: 3px;
+      background: var(--primary);
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* --- Products --- */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      transition: var(--transition);
+      border: 1px solid #eee;
+    }
+
+    .product-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .product-card .content {
+      padding: 25px;
+      text-align: center;
+    }
+
+    .product-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.4rem;
+    }
+
+    /* --- CTA / Order Section --- */
+    .order {
+      background: var(--dark);
+      border-radius: 30px;
+      padding: 60px 40px;
+      text-align: center;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .order h2 { color: var(--primary); margin-bottom: 20px; }
+
+    .order a {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 18px 40px;
+      background: var(--primary);
+      color: var(--dark);
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: var(--transition);
+      box-shadow: 0 10px 20px rgba(240, 192, 64, 0.3);
+    }
+
+    .order a:hover {
+      transform: scale(1.05);
+      background: #ffd564;
+    }
+
+    /* --- Contact Boxes --- */
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .contact-box {
+      background: var(--white);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      transition: var(--transition);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    }
+
+    .contact-box i {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .contact-box:hover {
+      background: var(--primary);
+      color: var(--dark);
+    }
+    
+    .contact-box:hover i { color: var(--dark); }
+
+    footer {
+      background: var(--dark);
+      color: var(--white);
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    /* Mobile Responsive adjustments */
+    @media (max-width: 768px) {
+      nav { gap: 15px; padding: 15px 10px; }
+      nav a { font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>SMART B COLLECTION</h1>
+    <p><i class="fas fa-gem"></i> Quality Fashion | Affordable Luxury</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="product.html">Products</a>
+    <a href="#order">Order</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <section id="about">
+    <div class="section-title">
+      <h2>About Us</h2>
+    </div>
+    <div style="text-align: center; max-width: 800px; margin: auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+      <p style="font-size: 1.2rem;">At <strong>SMART B COLLECTION</strong>, we believe fashion is more than just clothes—it's confidence. We curate the trendiest street wear, shoes, and accessories to ensure you stand out in every room.</p>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="section-title">
+      <h2>Our Collection</h2>
+      <p>Tap into the latest trends</p>
+    </div>
+    <div class="products">
+      <div class="product-card">
+        <img src="images/IMG-20260121-WA0083.jpg" alt="Street Wear">
+        <div class="content">
+          <h3>Street Wear</h3>
+          <p>Bold & Contemporary</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="images/IMG-20260121-WA0085.jpg" alt="Shoes">
+        <div class="content">
+          <h3>Footwear</h3>
+          <p>Step with Style</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="images/IMG-20260121-WA0061.jpg" alt="Bags">
+        <div class="content">
+          <h3>Accessories</h3>
+          <p>The Perfect Finish</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="order">
+      <h2>Ready to Level Up?</h2>
+      <p>Simply send us a screenshot of the item you want. We offer fast shipping and 24/7 support.</p>
+      <a href="https://wa.me/2348038395207" target="_blank"><i class="fab fa-whatsapp"></i> Chat with us to Order</a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-title">
+      <h2>Get In Touch</h2>
+    </div>
+    <div class="contact-info">
+      <div class="contact-box">
+        <i class="fas fa-phone-alt"></i>
+        <h3>Call / WhatsApp</h3>
+        <p>+234 803 839 5207</p>
+      </div>
+      <div class="contact-box">
+        <i class="fab fa-tiktok"></i>
+        <h3>TikTok</h3>
+        <p>@smartbcollection55</p>
+      </div>
+      <div class="contact-box">
+        <i class="fas fa-map-marker-alt"></i>
+        <h3>Visit Us</h3>
+        <p>Shop 3, Dawaki, Abuja</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 SMART B COLLECTION. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
